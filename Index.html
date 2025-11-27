@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoyalCrown Tech Verse - maintenance</title>
+    <style>
+        :root {
+            --primary: #00eaff;
+            --secondary: #00ff88;
+            --dark: #05070d;
+            --glow: 0 0 15px rgba(0, 255, 200, 0.7);
+        }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 700px;
+        }
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-shadow: var(--glow);
+            margin-bottom: 10px;
+        }
+        p.sub {
+            opacity: 0.8;
+            margin-bottom: 25px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 10px 0 30px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .service {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 20px;
+            color: var(--secondary);
+            text-shadow: var(--glow);
+        }
+        footer {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body><div class="container">
+    <div class="logo">ROYALCROWN TECH VERSE</div>
+    <h2 style="margin-top:5px; font-size:1.1rem; opacity:0.9;">🚧 This site is under maintenance 🚧</h2><div class="progress-bar">
+    <div class="progress-fill" id="progress"></div>
+</div>
+
+<div id="progressValue" style="margin-bottom:20px; font-size:1rem; font-weight:600;"></div>
+
+<div class="service" id="serviceText">Loading services...</div>
+
+</div><footer>
+    &copy; 2025 RoyalCrown Tech Verse. All rights reserved.
+</footer><script>
+    const startDate = new Date();
+    const totalDays = 20;
+    const initialProgress = 56; // Already completed
+
+    function updateProgress() {
+        const now = new Date();
+        const diff = Math.floor((now - startDate) / (1000 * 60 * 60 * 24));
+        let progress = initialProgress + (diff / totalDays) * (100 - initialProgress);
+        progress = Math.min(progress, 100);
+
+        document.getElementById("progress").style.width = `${progress}%`;
+        document.getElementById("progressValue").innerHTML = `${Math.floor(progress)}% Completed`;
+    }
+
+    setInterval(updateProgress, 86400000); // Update once per day
+    updateProgress();
+
+    const services = [
+        "Website Design and  Development",
+        "UI/UX Design",
+        "Branding and Graphics",
+        "SEO and Digital Marketing",
+        "E-commerce Solutions",
+        "Web Maintenance and Hosting",
+        "website redesign and migration",
+        "Tech Consultation"
+    ];
+
+    let index = 0;
+    function rotateServices() {
+        document.getElementById("serviceText").textContent = services[index];
+        index = (index + 1) % services.length;
+    }
+    setInterval(rotateServices, 3000);
+    rotateServices();
+
+    const logo = document.querySelector('.logo');
+    let hue = 0;
+    setInterval(() => {
+        hue = (hue + 1) % 360;
+        logo.style.color = `hsl(${hue}, 100%, 60%)`;
+        logo.style.textShadow = `0 0 20px hsl(${hue}, 100%, 60%)`;
+    }, 80);
+</script></body>
+</html>
